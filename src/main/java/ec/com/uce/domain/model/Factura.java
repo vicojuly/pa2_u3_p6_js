@@ -18,13 +18,13 @@ public class Factura extends PanacheEntityBase {
     @Id
     @SequenceGenerator(name = "sec_factura_generador", sequenceName = "sec_factura", allocationSize = 1) 
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sec_factura_generador")
-    @Column(name = "fact__id")
+    @Column(name = "fact_id")
     private Integer id;
-    @Column(name = "fact__fecha")
+    @Column(name = "fact_fecha")
     private LocalDate fecha;
-    @Column(name = "fact__numero")
+    @Column(name = "fact_numero")
     private String numero;
-    @Column(name = "fact__ruc")
+    @Column(name = "fact_ruc")
     private String ruc;
     public Integer getId() {
         return id;

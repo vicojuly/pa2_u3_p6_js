@@ -1,0 +1,25 @@
+package ec.com.uce.application.service;
+
+import ec.com.uce.domain.model.Factura;
+import ec.com.uce.domain.model.Reporte;
+import ec.com.uce.infraestructure.repository.FacturaRepositoryImpl;
+import ec.com.uce.infraestructure.repository.ReporteRepositoryImpl;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+
+@Transactional
+@ApplicationScoped
+public class ReporteService {
+
+    @Inject
+    private ReporteRepositoryImpl repoImpl;
+
+    public void guardar(Reporte reporte){
+        this.repoImpl.persist(reporte);
+    }
+
+    public Reporte buscarPorId(Integer id){ 
+       return this.repoImpl.findById(id);
+    }
+}
