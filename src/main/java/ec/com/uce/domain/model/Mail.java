@@ -3,6 +3,7 @@ package ec.com.uce.domain.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,7 +14,7 @@ import jakarta.persistence.Table;
 
 @Table(name = "mail")
 @Entity
-public class Mail {
+public class Mail extends PanacheEntityBase {
 
     @Id
     @SequenceGenerator(name = "sec_mail_generador", sequenceName = "sec_mail", allocationSize = 1) 
@@ -30,8 +31,8 @@ public class Mail {
     @Column(name = "mail_receptor")
     private String receptor;
     
-    @Column(name = "mail_nombre_propietario")
-    private String nombrePropietario;
+    @Column(name = "mail_mensaje")
+    private String mensaje;
 
     public Integer getId() {
         return id;
@@ -57,14 +58,6 @@ public class Mail {
         this.receptor = receptor;
     }
 
-    public String getNombrePropietario() {
-        return nombrePropietario;
-    }
-
-    public void setNombrePropietario(String nombrePropietario) {
-        this.nombrePropietario = nombrePropietario;
-    }
-
     public LocalDateTime getFechaHora() {
         return fechaHora;
     }
@@ -72,6 +65,15 @@ public class Mail {
     public void setFechaHora(LocalDateTime fechaHora) {
         this.fechaHora = fechaHora;
     }
+
+    public String getMensaje() {
+        return mensaje;
+    }
+
+    public void setMensaje(String mensaje) {
+        this.mensaje = mensaje;
+    }
+
 
     
 }

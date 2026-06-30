@@ -2,6 +2,7 @@ package ec.com.uce.domain.model;
 
 import java.time.LocalDate;
 
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,7 +13,7 @@ import jakarta.persistence.Table;
 
 @Table(name = "reporte")
 @Entity
-public class Reporte {
+public class Reporte extends PanacheEntityBase {
 
     @Id
     @SequenceGenerator(name = "sec_reporte_generador", sequenceName = "sec_reporte", allocationSize = 1) 
@@ -26,7 +27,7 @@ public class Reporte {
     @Column(name = "repr_numero")
     private String numero;
     
-    @Column(name = "repr_factura")
+    @Column(name = "repr_descripcion")
     private String ruc;
 
     @Column(name = "repr_tipo")

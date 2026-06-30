@@ -35,35 +35,17 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
             
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("Nombre del HILO MAIN: "+nombreHilo);
+            System.out.println("ID: " + Thread.currentThread().threadId());
+
             Factura factura = new Factura();
-            factura.setNumero("0002");
-            factura.setRuc("0503976441001");
+            factura.setNumero("0003");
+            factura.setRuc("050073''49001");
             factura.setFecha(LocalDate.now());
             this.factService.guardar(factura);
-
-            Factura f = factService.buscarPorId(1);
-            System.out.println(f.getNumero());
-         
-            Mail mail = new Mail();
-            mail.setEmisor("julia@uce.edu.ec");
-            mail.setReceptor("dayer@uce.edu.ec");
-            mail.setFechaHora(LocalDateTime.now());
-            mail.setNombrePropietario("Julia Soto");
-            this.mailService.guardar(mail);
-
-            Mail m = mailService.buscarPorId(1);
-            System.out.println(m.getNombrePropietario());
-
-            Reporte reporte = new Reporte();
-            reporte.setFecha(LocalDate.now());
-            reporte.setNumero("00001");
-            reporte.setRuc("0503976441001");
-            reporte.setTipoReporte("Alerta");
-            this.reporteService.guardar(reporte);
-            
-            Reporte r = reporteService.buscarPorId(1);
-            System.out.println(r.getRuc());
-
+    
+        
 
 
 
