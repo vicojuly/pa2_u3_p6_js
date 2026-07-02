@@ -9,7 +9,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-@Transactional
 @ApplicationScoped
 public class ReporteService {
 
@@ -23,6 +22,7 @@ public class ReporteService {
         System.out.println("Nombre del HILO REPORTE SERVICE: "+nombreHilo);
         System.out.println("ID: " + Thread.currentThread().threadId());
         this.repoImpl.persist(reporte);
+
     }
 
     public Reporte buscarPorId(Integer id){ 

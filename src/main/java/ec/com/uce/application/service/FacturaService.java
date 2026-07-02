@@ -46,9 +46,6 @@ public class FacturaService {
         mail.setFechaHora(LocalDateTime.now());
         mail.setMensaje("Hola mundo");
         this.mailServ.guardar(mail);
-
-
-
     }
 
     public Factura buscarPorId(Integer id){ 
