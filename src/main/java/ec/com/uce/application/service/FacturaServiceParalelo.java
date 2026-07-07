@@ -2,6 +2,7 @@ package ec.com.uce.application.service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -30,8 +31,14 @@ public class FacturaServiceParalelo {
     @Inject
     private ReporteService reporteService;
 
+    @Inject
+    private ReporteServiceTarea reporteServiceTarea;
+
+    @Inject
+    private MailServiceTarea mailServiceTarea;
+
     @MedirTiempo
-    public void guardar(Factura factura){
+    public void guardar(Factura factura) throws InterruptedException, ExecutionException{
 
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre del HILO FACTURA SERVICE: "+nombreHilo);
@@ -47,8 +54,10 @@ public class FacturaServiceParalelo {
         reporte.setRuc("030230202");
         reporte.setTipoReporte("accion");
 
-        ReporteServiceTarea reporteTarea = new ReporteServiceTarea(reporte, reporteService);
-        Future<?> reporteFuturo = executorService.submit(reporteTarea);
+        //ReporteServiceTarea reporteTarea = new ReporteServiceTarea(reporte);
+        this.reporteServiceTarea.setReporte(reporte);
+        
+        Future<?> reporteFuture = executorService.submit(reporteServiceTarea);
 
         Mail mail = new Mail();
         mail.setEmisor("juli@gmail.com");
@@ -56,20 +65,17 @@ public class FacturaServiceParalelo {
         mail.setFechaHora(LocalDateTime.now());
         mail.setMensaje("Hola mundo");
 
-        MailServiceTarea mailServiceTarea = new MailServiceTarea(mail, mailService);
+        this.mailServiceTarea.setMail(mail);
+        
         Future<?> mailFuture = executorService.submit(mailServiceTarea);
         
+        
+        reporteFuture.get();
+        mailFuture.get();
 
-        //indicar que no hay más tareas por enviar, cerrar el proceso de ejecución
-    
-
+        //mata las ejecuciones de los hilos paralelo
         executorService.shutdown();
         
-        try {
-            Thread.sleep(129291);    
-        } catch (Exception e) {
-            
-        }
 
     }
 

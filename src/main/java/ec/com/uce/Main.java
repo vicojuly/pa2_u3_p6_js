@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import ec.com.uce.application.service.FacturaService;
+import ec.com.uce.application.service.FacturaServiceCompletableFuture;
 import ec.com.uce.application.service.FacturaServiceParalelo;
 import ec.com.uce.application.service.MailService;
 import ec.com.uce.application.service.ReporteService;
@@ -25,13 +26,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaServiceParalelo factServiceParalelo;
-
-        @Inject
-        private MailService mailService;
-
-        @Inject
-        private ReporteService reporteService;
+        private FacturaServiceCompletableFuture factService;
 
         @Override
         public int run(String... args) throws Exception {
@@ -45,7 +40,7 @@ public class Main {
             factura.setRuc("050073''49001");
             factura.setFecha(LocalDate.now());
             
-            this.factServiceParalelo.guardar(factura);
+            this.factService.guardar(factura);
     
         
 
