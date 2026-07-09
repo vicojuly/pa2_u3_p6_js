@@ -42,7 +42,7 @@ public class AuditarInterceptor {
 
         auditoria.setNombreMetodo(nombreMetodo);
         auditoria.setFechaHoraEjecucion(LocalDateTime.now());
-        auditoria.setArgumentos(argumentosString);
+        auditoria.setArgumentos(null);
         auditoria.setTiempoEjecucionms(tiempoTranscurrido);
 
         this.auditoriaService.guardar(auditoria);

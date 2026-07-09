@@ -15,10 +15,12 @@ public class AuditoriaService {
     @Inject
     private AuditoriaRepositoryImpl auditoriaRepositoryImpl;
 
+    
     public void guardar(Auditoria auditoria){
         this.auditoriaRepositoryImpl.persist(auditoria);
 
-        
-    }
 
+    }
 }
+
+
