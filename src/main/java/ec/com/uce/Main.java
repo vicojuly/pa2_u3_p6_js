@@ -3,11 +3,15 @@ package ec.com.uce;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import ec.com.uce.application.service.AuditoriaService;
+import ec.com.uce.application.service.EstudianteService;
 import ec.com.uce.application.service.FacturaService;
 import ec.com.uce.application.service.FacturaServiceCompletableFuture;
 import ec.com.uce.application.service.FacturaServiceParalelo;
 import ec.com.uce.application.service.MailService;
 import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Auditoria;
+import ec.com.uce.domain.model.Estudiante;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
@@ -26,25 +30,25 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaServiceCompletableFuture factService;
+        private EstudianteService estudianteService;
+
+        @Inject
+        private AuditoriaService auditoriaService;
 
         @Override
         public int run(String... args) throws Exception {
             
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("Nombre del HILO MAIN: "+nombreHilo);
-            System.out.println("ID: " + Thread.currentThread().threadId());
+            Estudiante estudiante = new Estudiante();
+            estudiante.setNombre("Julia");
+            estudiante.setApellido("Soto");
+            estudiante.setCedula("0503976441");
+            estudiante.setFechaNacimiento(LocalDate.of(2001, 5, 14));
+            estudiante.setGenero("F");
+            this.estudianteService.guardar(estudiante);
 
-            Factura factura = new Factura();
-            factura.setNumero("0003");
-            factura.setRuc("050073''49001");
-            factura.setFecha(LocalDate.now());
+            estudiante.setNombre("Dayerlin");
+            this.estudianteService.actualizar(2, estudiante);
             
-            this.factService.guardar(factura);
-    
-        
-
-
 
             return 0;
             

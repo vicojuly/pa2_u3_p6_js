@@ -9,7 +9,7 @@ import java.util.concurrent.Future;
 
 import org.hibernate.Incubating;
 
-import ec.com.uce.application.service.interceptor.MedirTiempo;
+import ec.com.uce.application.service.interceptor.Auditar;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
@@ -37,7 +37,7 @@ public class FacturaServiceParalelo {
     @Inject
     private MailServiceTarea mailServiceTarea;
 
-    @MedirTiempo
+    @Auditar
     public void guardar(Factura factura) throws InterruptedException, ExecutionException{
 
         String nombreHilo = Thread.currentThread().getName();

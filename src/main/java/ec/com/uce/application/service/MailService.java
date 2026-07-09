@@ -1,6 +1,7 @@
 package ec.com.uce.application.service;
 
-import ec.com.uce.application.service.interceptor.MedirTiempo;
+
+import ec.com.uce.application.service.interceptor.Auditar;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.infraestructure.repository.MailRepositoryImpl;
@@ -15,7 +16,7 @@ public class MailService {
     @Inject
     private MailRepositoryImpl mailRep;
 
-    @MedirTiempo
+    @Auditar
     public void guardar(Mail mail){
 
         String nombreHilo = Thread.currentThread().getName();
