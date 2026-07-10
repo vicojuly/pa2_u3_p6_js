@@ -2,7 +2,7 @@ package ec.com.uce.application.service;
 
 import java.util.List;
 
-import ec.com.uce.application.service.interceptor.MedirTiempo;
+import ec.com.uce.application.service.interceptor.Auditar;
 import ec.com.uce.domain.model.InventarioMobiliario;
 import ec.com.uce.infraestructure.repository.InventarioMobRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -16,12 +16,12 @@ public class InventarioMobService {
     @Inject
     private InventarioMobRepositoryImpl inventRepository;
 
-    @MedirTiempo
+    @Auditar
     public List<InventarioMobiliario> buscarPorCategoria(String categoria) {
         return inventRepository.buscarPorCategoria(categoria);
     }
 
-    @MedirTiempo
+    @Auditar
     public void registrarInventario(InventarioMobiliario mobiliario) {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre del HILO INVENTARIO SERVICE: "+nombreHilo);

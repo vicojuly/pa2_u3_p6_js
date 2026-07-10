@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import ec.com.uce.application.service.interceptor.MedirTiempo;
+import ec.com.uce.application.service.interceptor.Auditar;
 import ec.com.uce.domain.model.CredencialUsuario;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.InventarioMobiliario;
@@ -43,7 +43,7 @@ public class LibroService {
         return librRepoImpl.listAll();
     }
 
-    @MedirTiempo
+    @Auditar
     public void guardar(Libro libro){
 
         String nombreHilo = Thread.currentThread().getName();

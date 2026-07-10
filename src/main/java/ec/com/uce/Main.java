@@ -1,19 +1,11 @@
 package ec.com.uce;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import ec.com.uce.application.service.CredencialUsuService;
-import ec.com.uce.application.service.FacturaService;
-import ec.com.uce.application.service.InventarioMobService;
-import ec.com.uce.application.service.LibroService;
-import ec.com.uce.application.service.MailService;
-import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Factura;
-import ec.com.uce.domain.model.Libro;
-import ec.com.uce.domain.model.Mail;
-import ec.com.uce.domain.model.Reporte;
-import ec.com.uce.infraestructure.repository.CredencialUsuRepositoryImpl;
+import ec.com.uce.domain.model.CredencialUsuario;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -29,12 +21,6 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        LibroService libroService;
-
-        @Inject
-        InventarioMobService inventarioMobService;
-
-        @Inject
         CredencialUsuService credencialUsuService;
 
         @Override
@@ -44,16 +30,18 @@ public class Main {
             System.out.println("Nombre del HILO MAIN: "+nombreHilo);
             System.out.println("ID: " + Thread.currentThread().threadId());
 
-            Libro libro = new Libro();
-            libro.setAutor("J.K Rowling");
-            libro.setISBN("23ASBA3323");
-            libro.setTitulo("Harry Potter");
-            this.libroService.guardar(libro);
-        
-            inventarioMobService.buscarPorCategoria("TECNOLOGIA");
-            credencialUsuService.buscarPorTipoMembresia("ESTUDIANTE");
+            List<CredencialUsuario> lista = new ArrayList<>();
 
+            for (int i = 0; i < 500; i++) {
+                CredencialUsuario cu1 = new CredencialUsuario();
+                cu1.setUsuario("Julia Soto");
+                cu1.setTipoMembresia("premium");
+                cu1.setFechaFinMembresia(LocalDate.of(2026, 11, 6));
+                cu1.setFechaInicioMembresia(LocalDate.of(2026, 5, 14));
+                lista.add(cu1);
+            }
 
+            this.credencialUsuService.guardarListaUsuarios(lista);
             return 0;
             
        }
