@@ -17,7 +17,6 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl repoImpl;
 
-    @Auditar
     public void guardar(Reporte reporte){
 
         String nombreHilo = Thread.currentThread().getName();
