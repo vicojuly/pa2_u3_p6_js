@@ -32,7 +32,7 @@ public class Main {
 
             List<CredencialUsuario> lista = new ArrayList<>();
 
-            for (int i = 0; i < 500; i++) {
+            for (int i = 0; i <= 500000; i++) {
                 CredencialUsuario cu1 = new CredencialUsuario();
                 cu1.setUsuario("Julia Soto");
                 cu1.setTipoMembresia("premium");
@@ -41,7 +41,7 @@ public class Main {
                 lista.add(cu1);
             }
 
-            this.credencialUsuService.guardarListaUsuarios(lista);
+            this.credencialUsuService.guardarListaUsuariosParalelo(lista);
             return 0;
             
        }
