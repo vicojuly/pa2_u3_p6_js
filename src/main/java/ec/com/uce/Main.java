@@ -4,8 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import ec.com.uce.application.service.CredencialUsuService;
-import ec.com.uce.domain.model.CredencialUsuario;
+import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -21,27 +21,24 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        CredencialUsuService credencialUsuService;
+        ReporteService reporteService;
 
         @Override
         public int run(String... args) throws Exception {
             
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("Nombre del HILO MAIN: "+nombreHilo);
-            System.out.println("ID: " + Thread.currentThread().threadId());
+            System.out.println("Prueba");
+            List<Reporte> lista = new ArrayList<>();
 
-            List<CredencialUsuario> lista = new ArrayList<>();
-
-            for (int i = 0; i < 500; i++) {
-                CredencialUsuario cu1 = new CredencialUsuario();
-                cu1.setUsuario("Julia Soto");
-                cu1.setTipoMembresia("premium");
-                cu1.setFechaFinMembresia(LocalDate.of(2026, 11, 6));
-                cu1.setFechaInicioMembresia(LocalDate.of(2026, 5, 14));
-                lista.add(cu1);
+            for (int i = 0; i <= 5000; i++) {
+                Reporte r1 = new Reporte();
+                r1.setFecha(LocalDate.now());
+                r1.setNumero("000001");
+                r1.setRuc("0503976441001");
+                r1.setTipoReporte("Crit");
+                lista.add(r1);
             }
 
-            this.credencialUsuService.guardarListaUsuarios(lista);
+            this.reporteService.guardarListaReportesParalelo(lista);
             return 0;
             
        }
